@@ -25,7 +25,9 @@ Pkg.add("MultiObjectiveProblems")
 
 ### Where the code comes from
 
-The packages grew out of research code. The benchmark problems and the line searches
+The packages grew out of research code.
+
+The benchmark problems and the line searches
 started from the Fortran 90 codes developed in the PhD thesis of Danilo R. Souza
 (*Métodos Quase-Newton com Busca Linear de Wolfe para Otimização Multiobjetivo*,
 Universidade Federal de Goiás, 2023), advised by L. F. Prudente. These codes accompany two
@@ -34,8 +36,18 @@ papers and are publicly available:
 - L. F. Prudente and D. R. Souza, [A quasi-Newton method with Wolfe line searches for multiobjective optimization](https://doi.org/10.1007/s10957-022-02072-5), *J. Optim. Theory Appl.* 194, 1107–1140, 2022 · code: [lfprudente/bfgsMOP](https://github.com/lfprudente/bfgsMOP)
 - L. F. Prudente and D. R. Souza, [Global convergence of a BFGS-type algorithm for nonconvex multiobjective optimization problems](https://doi.org/10.1007/s10589-024-00571-x), *Comput. Optim. Appl.* 88, 719–757, 2024 · code: [lfprudente/GlobalBFGS](https://github.com/lfprudente/GlobalBFGS)
 
-The performance metrics follow MATLAB codes written by L. F. Prudente for numerical
-comparisons of multiobjective methods (not publicly released).
+The performance metrics started from the Julia module `MetricsRel.jl` in
+[lfprudente/MAMBO-paper](https://github.com/lfprudente/MAMBO-paper), the code accompanying
+the paper *An Active-Set Method for Box-Constrained Multiobjective Optimization* by
+N. Fazzio, L. F. Prudente and M. L. Schuverdt. MultiObjectiveMetrics.jl reimplements each
+indicator from its primary source and uses that module as the reference for its tests.
+
+The solvers have a different origin. While designing a new method, PDFPM, we needed to
+compare it with two established methods, CondG and ProxGrad. Instead of reimplementing
+the same algorithms in every experiment repository, MOSolvers.jl collects multiobjective
+solvers in one place; the experiments for PDFPM are in
+[Souza-DR/AAS2025-PDFreeMO](https://github.com/Souza-DR/AAS2025-PDFreeMO)
+([arXiv:2508.20071](https://doi.org/10.48550/arXiv.2508.20071)).
 
 Rewriting these codes in Julia lets us keep the mathematics and add what research code
 usually lacks: reusable interfaces, in-place APIs without unnecessary allocations,
