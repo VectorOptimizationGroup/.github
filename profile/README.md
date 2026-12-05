@@ -55,8 +55,9 @@ documented formulations with their primary sources, and tests run in CI.
 
 ### Roadmap
 
-Interfaces compatible with JuMP/MathOptInterface and with JuliaSmoothOptimizers/NLPModels,
-so that the problems and solvers can be used from both ecosystems.
+Next, we plan to express selected problems in the JuMP/MathOptInterface structure and to
+develop a compatibility interface for the group's packages. In the longer term, we aim at
+interfaces compatible with both JuMP/MathOptInterface and JuliaSmoothOptimizers/NLPModels.
 
 ### Contributing
 
